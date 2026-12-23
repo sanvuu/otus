@@ -1,0 +1,64 @@
+- hosts: DynamicWeb
+  become: yes
+  gather_facts: true
+  
+  tasks:
+  - name: Configure DNS via systemd-resolved permanently
+    copy:
+      dest: /etc/systemd/resolved.conf
+      content: |
+        [Resolve]
+        DNS=8.8.8.8 1.1.1.1
+        FallbackDNS=8.8.4.4
+    notify: Restart systemd-resolved
+
+  - name: Force flush handlers to apply DNS immediately
+    meta: flush_handlers
+
+  - name: Clear old apt locks if any exist
+    shell: |
+      rm -f /var/lib/apt/lists/lock
+      rm -f /var/cache/apt/archives/lock
+      rm -f /var/lib/dpkg/lock*
+    changed_when: false
+
+  - name: Install Docker and Docker Compose from Ubuntu repository
+    apt:
+      name:
+        - docker.io
+        - docker-compose
+      state: present
+      update_cache: yes
+
+  - name: Ensure Docker service is started and enabled
+    service:
+      name: docker
+      state: started
+      enabled: yes
+
+  - name: Add vagrant user to docker group
+    user:
+      name: vagrant
+      groups: docker
+      append: yes
+
+  - name: Copy project files into VM
+    copy:
+      src: project
+      dest: /home/vagrant/
+      owner: vagrant
+      group: vagrant
+
+  - name: Reset connection to apply group changes
+    meta: reset_connection
+
+  - name: Run container via docker-compose
+    shell:
+      cmd: "docker-compose up -d"
+      chdir: /home/vagrant/project
+
+  handlers:
+  - name: Restart systemd-resolved
+    service:
+      name: systemd-resolved
+      state: restarted

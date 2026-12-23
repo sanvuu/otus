@@ -1,0 +1,7 @@
+.vagrant/
+*.box
+*.log
+__pycache__/
+*.pyc
+dbdata/
+wordpress/
