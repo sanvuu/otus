@@ -1,0 +1,10 @@
+[mysqld]
+log-bin = mysql-bin
+binlog_format = ROW
+gtid_mode = ON
+enforce-gtid-consistency = ON
+log-slave-updates = ON
+
+# Строки ниже раскомментируем только на Slave
+# replicate-ignore-table=bet.events_on_demand
+# replicate-ignore-table=bet.v_same_event

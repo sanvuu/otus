@@ -1,0 +1,28 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "almalinux/8"
+  config.vm.synced_folder ".", "/vagrant", type: "rsync"
+
+  config.vm.provider :libvirt do |libvirt|
+    libvirt.memory = 2048
+    libvirt.cpus = 2
+  end
+
+  # Общий провижининг: установка Percona Server 5.7
+  config.vm.provision "shell", inline: <<-SHELL
+    dnf install -y https://repo.percona.com/yum/percona-release-latest.noarch.rpm
+    dnf module disable -y mysql
+    percona-release setup ps57
+    dnf install -y Percona-Server-server-57
+    systemctl disable firewalld --now || true
+  SHELL
+
+  config.vm.define "master" do |master|
+    master.vm.hostname = "master.otus.lan"
+    master.vm.network "private_network", ip: "192.168.50.10"
+  end
+
+  config.vm.define "slave" do |slave|
+    slave.vm.hostname = "slave.otus.lan"
+    slave.vm.network "private_network", ip: "192.168.50.11"
+  end
+end

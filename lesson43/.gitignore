@@ -1,0 +1,6 @@
+cat << 'EOF' > ~/otus/lesson43/.gitignore
+.vagrant/
+master.sql
+new.txt
+*.log
+EOF

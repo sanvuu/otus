@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS `bookmaker` (
+  `id` int(11) NOT NULL,
+  `bookmaker_name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `bookmaker` (`id`, `bookmaker_name`) VALUES
+(3, 'unibet'),
+(4, 'betway'),
+(5, 'bwin'),
+(6, 'ladbrokes');
+
+CREATE TABLE IF NOT EXISTS `competition` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `competition` (`name`) VALUES ('Premier League'), ('Champions League');
+
+CREATE TABLE IF NOT EXISTS `events_on_demand` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `event_name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `events_on_demand` (`event_name`) VALUES ('Team A vs Team B');
+
+CREATE TABLE IF NOT EXISTS `market` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `market_name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `market` (`market_name`) VALUES ('Match Winner'), ('Total Goals');
+
+CREATE TABLE IF NOT EXISTS `odds` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `market_id` int(11) NOT NULL,
+  `value` decimal(5,2) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `odds` (`market_id`, `value`) VALUES (1, 1.85), (2, 2.10);
+
+CREATE TABLE IF NOT EXISTS `outcome` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `outcome_name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `outcome` (`outcome_name`) VALUES ('Home'), ('Draw'), ('Away');
+
+CREATE TABLE IF NOT EXISTS `v_same_event` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `description` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `v_same_event` (`description`) VALUES ('Same event record');
