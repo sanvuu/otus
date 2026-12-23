@@ -57,6 +57,19 @@
    Подключитесь к машине по SSH и убедитесь, что все 5 контейнеров имеют статус `Up`:
    ```bash
    vagrant ssh -c "sudo docker ps"
+
+   sergey@uchuwi:~/otus/lesson41/dynamicweb$ vagrant ssh
+[fog][WARNING] Unrecognized arguments: libvirt_ip_command
+Last login: Wed Dec 23 19:28:29 2026 from 192.168.121.1
+vagrant@DynamicWeb:~$ sudo docker ps
+CONTAINER ID   IMAGE                        COMMAND                  CREATED         STATUS         PORTS                                      NAMES
+92879a3383eb   nginx:1.15.12-alpine         "nginx -g 'daemon of…"   3 minutes ago   Up 3 minutes   80/tcp, 0.0.0.0:8081-8083->8081-8083/tcp   nginx
+cfad5d4f6c3d   wordpress:5.1.1-fpm-alpine   "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   9000/tcp                                   wordpress
+043cf42c7bc2   mysql:8.0                    "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   3306/tcp, 33060/tcp                        database
+85f517a612f0   node:16.13.2-alpine3.15      "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes                                              node
+b0ab0d26d9af   project_app                  "gunicorn --workers=…"   3 minutes ago   Up 3 minutes                                              app
+vagrant@DynamicWeb:~$ exit
+
    ```
 
 2. **Проверка доступности приложений в браузере на хосте:**
